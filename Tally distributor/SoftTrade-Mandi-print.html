@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SoftTrade-Mandi — Unique Info Systems</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+
+<style>
+  :root{
+    --ink:#0E1B2C;
+    --ink-2:#16263C;
+    --ink-soft:#3B4A60;
+    --muted:#6B7A90;
+    --line:#E6E1D6;
+    --line-2:#D9D3C3;
+    --paper:#F6F1E6;
+    --paper-2:#EFE7D3;
+    --paper-grid:#E7DEC4;
+    --bg:#FBF8F1;
+    --white:#FFFFFF;
+    --orange:#E1530B;
+    --orange-2:#C9430A;
+    --orange-soft:#FBE6D6;
+    --teal:#0F8A6F;
+    --teal-soft:#D9F0E7;
+    --gold:#B8860B;
+    --red:#B23A2A;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Inter', system-ui, sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .serif{font-family:'Fraunces', serif; font-feature-settings:"ss01","ss02"; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono', ui-monospace, monospace;}
+
+  a{color:inherit; text-decoration:none}
+  button{font-family:inherit}
+
+  .paper-grid{
+    background-image:
+      linear-gradient(var(--paper-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .container{max-width:1240px; margin:0 auto; padding:0 32px}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 22px; border-radius:999px;
+    font-weight:600; font-size:15px;
+    border:1px solid transparent; cursor:pointer;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--orange); color:#fff}
+  .btn-dark{background:var(--ink); color:#fff}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line-2)}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:6px 12px; border-radius:999px;
+    background:#fff; border:1px solid var(--line-2);
+    font-size:11.5px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--teal)}
+
+  .pad-section{padding:64px 0}
+
+  .card{ background:#fff; border:1px solid var(--line); border-radius:18px; }
+
+  .section-title{ font-size:40px; line-height:1.05; font-weight:600; letter-spacing:-0.02em; }
+  .section-kicker{ font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--orange); margin-bottom:14px; }
+  .section-lede{ font-size:16px; line-height:1.55; color:var(--ink-soft); max-width:640px; }
+
+  .nav{ background:rgba(251,248,241,.95); border-bottom:1px solid var(--line); }
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:72px;}
+  .nav-links{display:flex; gap:28px; font-size:14.5px; font-weight:500; color:var(--ink-soft);}
+  .nav-links a{position:relative; padding:6px 2px;}
+  .nav-links a.active{color:var(--ink)}
+  .nav-links a.active::after{ content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px; background:var(--teal); border-radius:2px; }
+  .nav-links a.offers{color:var(--orange)}
+
+  .logo{display:flex; align-items:center; gap:10px;}
+  .logo-mark{
+    width:36px; height:36px; border-radius:9px;
+    background:var(--ink); color:#fff;
+    display:grid; place-items:center;
+    font-family:'Fraunces', serif; font-weight:700; font-size:20px;
+  }
+  .logo-text{display:flex; flex-direction:column; line-height:1}
+  .logo-name{font-family:'Fraunces', serif; font-weight:700; font-size:18px;}
+  .logo-tag{font-size:9.5px; font-weight:600; letter-spacing:.18em; color:var(--muted); margin-top:4px;}
+
+  .phone-pill{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:9px 16px; border-radius:999px;
+    background:#fff; border:1px solid var(--line-2);
+    font-weight:600; font-size:14px;
+  }
+  .phone-pill .ic{
+    width:22px; height:22px; border-radius:50%;
+    background:var(--teal-soft); color:var(--teal);
+    display:grid; place-items:center;
+  }
+
+  .footer{ background:var(--ink); color:#fff;}
+  .footer a{color:#B6C2D2}
+  .footer h4{font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:#fff; margin:0 0 16px;}
+  .footer-links{display:flex; flex-direction:column; gap:10px; font-size:14.5px;}
+
+  /* PRINT */
+  @page { size: A4 portrait; margin: 10mm; }
+  @media print {
+    html, body { background: var(--bg) !important; }
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      animation: none !important;
+      transition: none !important;
+    }
+    .nav { position: static !important; }
+    .pad-section { padding: 36px 0 !important; }
+    .container { max-width: 100% !important; padding: 0 16px !important; }
+    section, .card, .footer, [data-no-break] {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    /* Force key sections to start on a fresh page so nothing splits awkwardly */
+    [data-page-break] { break-before: page; page-break-before: always; }
+    /* Hide marquee strip in print — it's animated and clutters */
+    [data-print-hide] { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="hero.jsx"></script>
+<script type="text/babel" src="features.jsx"></script>
+<script type="text/babel" src="pricing.jsx"></script>
+
+<script type="text/babel">
+// Print app — no Tweaks, no marquee, statically composed.
+const PrintApp = () => (
+  <div data-screen-label="01 SoftTrade-Mandi (print)">
+    <TopNav />
+    <Hero showMarquee={false} />
+    <div data-page-break></div>
+    <WorkflowDiagram />
+    <Pricing />
+    <div data-page-break></div>
+    <Features />
+    <FinalCTA />
+    <Footer />
+  </div>
+);
+ReactDOM.createRoot(document.getElementById('root')).render(<PrintApp/>);
+
+// Auto-print after fonts + Babel scripts have loaded
+(async () => {
+  try { if (document.fonts && document.fonts.ready) { await document.fonts.ready; } } catch(e){}
+  // Wait an extra tick so React has rendered
+  await new Promise(r => setTimeout(r, 800));
+  window.print();
+})();
+</script>
+
+</body>
+</html>
